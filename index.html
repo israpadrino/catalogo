@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c18">
+  <meta name="description" content="Explora el catálogo JUTI de tazas y regalos personalizados.">
+  <title>JUTI · Catálogo</title>
+  <link rel="icon" type="image/png" href="assets/logo-juti.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Catálogo público -->
+  <div id="storeView" class="store-view">
+    <div class="shell">
+      <header class="topbar">
+        <nav class="nav" aria-label="Navegación principal">
+          <a class="brand" href="#">
+            <img class="brand-logo" src="assets/logo-juti.png" alt="JUTI Exclusive, inicio">
+          </a>
+
+          <div class="search">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Buscar productos..."
+              aria-label="Buscar productos">
+          </div>
+
+          <a class="admin-link" href="#admin" id="adminLink">Acceso Admin ↗</a>
+        </nav>
+      </header>
+
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="eyebrow">Detalles que hacen especial cada día</div>
+        <h1 id="heroTitle">Encuentra tu próxima<br>taza favorita.</h1>
+        <p>Tazas, playeras y sudaderas con diseños originales, creados para ti desde Puebla.</p>
+        <div class="hero-badge" aria-label="JUTI, hecho para ti">
+          <strong>JUTI</strong>
+          Hecho para ti ✦
+        </div>
+      </section>
+
+      <!-- Galería editorial de diseños de ropa -->
+      <section class="lookbook" aria-labelledby="lookbookTitle">
+        <header class="lookbook-heading">
+          <span>JUTI EXCLUSIVE · COLECCIÓN URBANA</span>
+          <h2 id="lookbookTitle">Playeras con actitud</h2>
+          <p>Diseños originales para llevar tu estilo a tu manera.</p>
+        </header>
+        <div class="lookbook-grid">
+          <a class="lookbook-card" href="assets/playera-boxy-gris.png" target="_blank" rel="noopener">
+            <img src="assets/playera-boxy-gris.png" alt="Playera boxy gris claro con diseños JUTI" loading="lazy">
+            <span class="lookbook-caption">Boxy · Gris claro</span>
+          </a>
+          <a class="lookbook-card" href="assets/playera-oversize-negra-frente.png" target="_blank" rel="noopener">
+            <img src="assets/playera-oversize-negra-frente.png" alt="Playera oversize negra con diseño frontal JUTI" loading="lazy">
+            <span class="lookbook-caption">Oversize · Frente</span>
+          </a>
+          <a class="lookbook-card" href="assets/playera-oversize-negra-espalda.png" target="_blank" rel="noopener">
+            <img src="assets/playera-oversize-negra-espalda.png" alt="Playera oversize negra con diseño de dragón en la espalda" loading="lazy">
+            <span class="lookbook-caption">Oversize · Espalda</span>
+          </a>
+        </div>
+      </section>
+
+      <main class="main">
+        <section class="catalog" aria-label="Catálogo de productos">
+          <div class="toolbar">
+            <div class="filters" id="filters" aria-label="Filtrar por categoría"></div>
+            <span class="count" id="resultCount" aria-live="polite"></span>
+          </div>
+          <div class="grid" id="productGrid" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> JUTI · Puebla</span>
+        <a class="social-link" href="https://www.instagram.com/juti_exclusive/" target="_blank" rel="noopener">Instagram @juti_exclusive ↗</a>
+        <span>Elige algo bonito, hecho para ti ✦</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Panel de administración -->
+  <div id="adminView" class="admin-view">
+    <header class="admin-header">
+      <div class="admin-header-in">
+        <h1>✦ JUTI · Administración</h1>
+        <button class="secondary" id="backStore" type="button">← Volver a tienda</button>
+      </div>
+    </header>
+
+    <main class="admin-wrap">
+      <div class="admin-layout">
+        <section class="panel" aria-labelledby="formTitle">
+          <h2 id="formTitle">Agregar producto</h2>
+          <form id="productForm">
+            <input type="hidden" id="editId">
+
+            <div class="field">
+              <label for="pName">Nombre</label>
+              <input id="pName" required maxlength="90" placeholder="Nombre del producto">
+            </div>
+
+            <div class="field">
+              <label for="pPrice">Precio (MXN)</label>
+              <input id="pPrice" type="number" required min="0" step="0.01" placeholder="85.00">
+            </div>
+
+            <div class="field">
+              <label for="pCategory">Categoría</label>
+              <select id="pCategory" required></select>
+            </div>
+
+            <div class="field">
+              <label for="pDescription">Descripción</label>
+              <textarea id="pDescription" required maxlength="350" placeholder="Cuéntale a tus clientes sobre el producto"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="pColors">Colores disponibles</label>
+              <input id="pColors" placeholder="Rosa, Negro, Blanco">
+            </div>
+
+            <details class="color-photo-settings" id="colorPhotoSettings">
+              <summary>Agregar fotos por color</summary>
+              <p>Al elegir el color en la tienda, se mostrarán sus fotos. Pega una URL por línea o selecciona varios archivos juntos (Ctrl + clic).</p>
+              <div class="color-image-fields" id="colorImageFields"></div>
+            </details>
+
+            <div class="field">
+              <label for="pImageUrl">Imagen por URL (opcional)</label>
+              <input id="pImageUrl" type="url" placeholder="https://...">
+            </div>
+
+            <div class="field">
+              <label for="pImageFile">O subir imagen desde tu PC</label>
+              <input id="pImageFile" type="file" accept="image/*">
+              <div class="file-note">Se guarda como imagen Base64 en este navegador.</div>
+            </div>
+
+            <div class="form-actions">
+              <button class="primary" type="submit" id="saveProduct">Guardar producto</button>
+              <button class="secondary" type="button" id="cancelEdit" hidden>Cancelar</button>
+            </div>
+          </form>
+
+          <section class="cat-manager" aria-labelledby="categoryHeading">
+            <h2 id="categoryHeading">Gestionar categorías</h2>
+            <div class="cat-add">
+              <input id="newCategory" placeholder="Nueva categoría" aria-label="Nueva categoría">
+              <button class="primary" id="addCategory" type="button">Crear</button>
+            </div>
+            <div class="cat-tags" id="categoryTags"></div>
+          </section>
+        </section>
+
+        <section class="panel" aria-labelledby="productListHeading">
+          <h2 id="productListHeading">Productos <span id="adminCount" class="admin-count"></span></h2>
+          <div class="admin-list" id="adminList"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Detalle del producto -->
+  <div
+    id="productModal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Detalle del producto">
+    <div class="modal">
+      <button class="close" id="closeModal" type="button" aria-label="Cerrar">×</button>
+      <div class="detail" id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Acceso al panel privado -->
+  <div id="loginOverlay" class="login-overlay">
+    <form class="login-box" id="loginForm">
+      <h2>Acceso administrador</h2>
+      <p>Ingresa la contraseña para administrar tu catálogo.</p>
+      <input type="password" id="adminPassword" placeholder="Contraseña" autocomplete="current-password">
+      <div class="login-error" id="loginError" aria-live="polite"></div>
+      <button class="primary login-submit" type="submit">Entrar al panel</button>
+      <button class="secondary login-cancel" type="button" id="cancelLogin">Cancelar</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
